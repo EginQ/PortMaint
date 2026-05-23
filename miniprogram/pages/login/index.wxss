@@ -1,0 +1,30 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx;
+  background: #f4f7fb;
+}
+
+.login-card {
+  width: 100%;
+  padding: 36rpx 28rpx 30rpx;
+}
+
+.login-title {
+  margin-bottom: 32rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #18314f;
+}
+
+.login-btn {
+  margin-top: 8rpx;
+}
+
+.error-text {
+  margin: -4rpx 0 18rpx;
+  color: #c33b3b;
+  font-size: 24rpx;
+}

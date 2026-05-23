@@ -1,0 +1,75 @@
+<view class="page">
+  <view class="form-card">
+    <view class="section-title">上报设备缺陷</view>
+
+    <view class="field">
+      <text class="field-label">关联设备</text>
+      <picker range="{{equipmentOptions}}" range-key="label" value="{{equipmentIndex}}" bindchange="handleEquipmentChange">
+        <view class="picker-value">{{equipmentOptions[equipmentIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="summary-card" wx:if="{{selectedEquipment && selectedEquipment.id}}">
+      <view class="summary-row">
+        <text class="summary-label">设备编号</text>
+        <text class="summary-value">{{selectedEquipment.code || '-'}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">当前状态</text>
+        <text class="summary-value">{{selectedEquipment.status || '-'}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">设备位置</text>
+        <text class="summary-value">{{selectedEquipment.location || '-'}}</text>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">严重级别</text>
+      <view class="option-row">
+        <block wx:for="{{severityOptions}}" wx:key="*this">
+          <view
+            class="option-chip {{severityIndex === index ? (item === '高' ? 'option-chip-danger active' : item === '中' ? 'option-chip-warning active' : 'active') : ''}}"
+            data-index="{{index}}"
+            bindtap="handleSeverityTap"
+          >
+            {{item}}
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">缺陷描述</text>
+      <textarea
+        class="field-textarea"
+        placeholder="请描述现场发现的问题，例如异响、渗漏、裂纹、异常温升、松动等。"
+        value="{{defectDesc}}"
+        bindinput="handleDescInput"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">现场图片</text>
+      <view class="upload-panel">
+        <button class="ghost-btn upload-btn" bindtap="chooseImage" loading="{{uploading}}" disabled="{{uploading || submitting}}">
+          {{imageUrl ? '重新上传图片' : '选择并上传图片'}}
+        </button>
+
+        <view wx:if="{{imagePreviewUrl}}" class="preview-card">
+          <image class="preview-image" src="{{imagePreviewUrl}}" mode="aspectFill" bindtap="previewImage" />
+          <view class="preview-actions">
+            <button class="mini-btn" bindtap="previewImage">预览</button>
+            <button class="mini-btn danger-btn" bindtap="removeImage" disabled="{{submitting}}">移除</button>
+          </view>
+        </view>
+
+        <view wx:else class="upload-tip">建议上传现场照片，便于审核和后续维修处理。</view>
+      </view>
+    </view>
+
+    <button class="action-btn" bindtap="submitDefect" loading="{{submitting}}" disabled="{{submitting || uploading}}">
+      提交缺陷上报
+    </button>
+  </view>
+</view>

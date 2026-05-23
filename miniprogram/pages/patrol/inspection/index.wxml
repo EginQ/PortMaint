@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="form-card">
+    <view class="section-title">填写巡检记录</view>
+
+    <view class="field">
+      <text class="field-label">巡检设备</text>
+      <picker range="{{equipmentOptions}}" range-key="label" value="{{equipmentIndex}}" bindchange="handleEquipmentChange">
+        <view class="picker-value">{{equipmentOptions[equipmentIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="summary-card" wx:if="{{selectedEquipment && selectedEquipment.id}}">
+      <view class="summary-row">
+        <text class="summary-label">设备编号</text>
+        <text class="summary-value">{{selectedEquipment.code || '-'}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">设备状态</text>
+        <text class="summary-value">{{selectedEquipment.status || '-'}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">下次保养</text>
+        <text class="summary-value">{{selectedEquipment.nextMaintainDate || '-'}}</text>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">巡检结果</text>
+      <view class="option-row">
+        <block wx:for="{{resultOptions}}" wx:key="*this">
+          <view
+            class="option-chip {{resultIndex === index ? (item === '异常' ? 'option-chip-danger active' : 'active') : ''}}"
+            data-index="{{index}}"
+            bindtap="handleResultChange"
+          >
+            {{item}}
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">现场情况说明</text>
+      <textarea
+        class="field-textarea"
+        placeholder="填写设备运行情况，例如有无异响、温升、渗漏、松动等。"
+        value="{{remark}}"
+        bindinput="handleRemarkInput"
+      />
+    </view>
+
+    <button class="action-btn" bindtap="submitInspection" loading="{{submitting}}" disabled="{{submitting}}">
+      提交巡检记录
+    </button>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+<view class="page logout-page">
+  <view class="card logout-card">
+    <view class="logout-name">{{currentUser.realName}}</view>
+    <view class="logout-account">{{currentUser.username}}</view>
+    <button class="ghost-btn logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

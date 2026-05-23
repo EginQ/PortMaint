@@ -1,0 +1,117 @@
+<view class="page">
+  <view class="form-card">
+    <view class="section-title">填写维修记录</view>
+
+    <view class="field">
+      <text class="field-label">任务来源</text>
+      <picker range="{{sourceOptions}}" value="{{sourceIndex}}" bindchange="handleSourceChange">
+        <view class="picker-value">{{sourceOptions[sourceIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">{{sourceIndex === 0 ? '缺陷任务' : '保养任务'}}</text>
+      <picker range="{{taskOptions}}" range-key="label" value="{{taskIndex}}" bindchange="handleTaskChange">
+        <view class="picker-value">{{taskOptions[taskIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="summary-card" wx:if="{{selectedTask && selectedTask.id}}">
+      <view class="summary-row">
+        <text class="summary-label">设备</text>
+        <text class="summary-value">{{selectedTask.equipmentName || '-'}}</text>
+      </view>
+
+      <view class="summary-row" wx:if="{{sourceIndex === 0}}">
+        <text class="summary-label">严重级别</text>
+        <text class="summary-value">{{selectedTask.severity || '-'}}</text>
+      </view>
+
+      <view class="summary-row" wx:if="{{sourceIndex === 0}}">
+        <text class="summary-label">任务状态</text>
+        <text class="summary-value">{{selectedTask.status || '-'}}</text>
+      </view>
+
+      <view class="summary-row" wx:if="{{sourceIndex === 1}}">
+        <text class="summary-label">计划编号</text>
+        <text class="summary-value">{{selectedTask.planNo || '-'}}</text>
+      </view>
+
+      <view class="summary-row" wx:if="{{sourceIndex === 1}}">
+        <text class="summary-label">计划周期</text>
+        <text class="summary-value">每{{selectedTask.maintainCycleWeeks || '-'}}周</text>
+      </view>
+
+      <view class="summary-block">
+        <text class="summary-label">{{sourceIndex === 0 ? '任务内容' : '计划内容'}}</text>
+        <text class="summary-text">
+          {{sourceIndex === 0 ? (selectedTask.defectDesc || '-') : (selectedTask.content || selectedTask.title || '-')}}
+        </text>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">处理结果</text>
+      <picker range="{{resultOptions}}" value="{{resultIndex}}" bindchange="handleResultChange">
+        <view class="picker-value">{{resultOptions[resultIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">处理内容</text>
+      <textarea
+        class="field-textarea"
+        placeholder="请输入本次维修或保养的实际处理内容，例如更换部件、补充润滑、紧固松动部位。"
+        value="{{desc}}"
+        bindinput="handleDescInput"
+      />
+    </view>
+
+    <view class="section-title">消耗材料</view>
+
+    <view class="material-card" wx:for="{{materialConsumes}}" wx:key="index">
+      <view class="material-head">
+        <text class="field-label">材料{{index + 1}}</text>
+        <text
+          class="remove-text"
+          wx:if="{{materialConsumes.length > 1}}"
+          data-index="{{index}}"
+          bindtap="removeMaterialConsume"
+        >
+          删除
+        </text>
+      </view>
+
+      <view class="field">
+        <text class="field-label">选择材料</text>
+        <picker
+          range="{{materialOptions}}"
+          range-key="name"
+          value="{{item.materialIndex}}"
+          data-index="{{index}}"
+          bindchange="handleMaterialChange"
+        >
+          <view class="picker-value">{{materialOptions[item.materialIndex].name}}</view>
+        </picker>
+      </view>
+
+      <view class="field">
+        <text class="field-label">消耗数量</text>
+        <input
+          class="field-input"
+          type="digit"
+          placeholder="请输入消耗数量"
+          value="{{item.quantity}}"
+          data-index="{{index}}"
+          bindinput="handleQuantityInput"
+        />
+      </view>
+    </view>
+
+    <button class="ghost-btn add-btn" bindtap="addMaterialConsume">新增消耗材料</button>
+
+    <button class="action-btn" bindtap="submitRecord" loading="{{submitting}}" disabled="{{submitting || loading}}">
+      提交维修记录
+    </button>
+  </view>
+</view>

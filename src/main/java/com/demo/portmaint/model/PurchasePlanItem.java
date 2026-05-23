@@ -27,6 +27,10 @@ public class PurchasePlanItem extends BaseEntity {
     @JoinColumn(name = "purchase_plan_id", nullable = false)
     private PurchasePlan purchasePlan;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "material_id")
+    private Material material;
+
     @Column(name = "item_name", nullable = false, length = 100)
     private String itemName;
 

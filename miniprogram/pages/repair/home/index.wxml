@@ -1,0 +1,95 @@
+<view class="page">
+  <view class="hero-card repair-hero">
+    <view class="welcome">{{user.realName}}</view>
+    <view class="role">{{user.roleName}}</view>
+  </view>
+
+  <view class="grid">
+    <view class="metric-card">
+      <view class="metric-value">{{stats.waitingRepairCount}}</view>
+      <view class="metric-label">待维修缺陷</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-value">{{stats.approvedPlanCount}}</view>
+      <view class="metric-label">已审核计划</view>
+    </view>
+  </view>
+
+  <view class="section-card section">
+    <view class="section-title">定期维保提醒</view>
+
+    <view class="reminder-block">
+      <view class="reminder-title danger-text">已到期</view>
+      <view wx:if="{{overdueMaintainList.length}}" class="stack">
+        <block wx:for="{{overdueMaintainList}}" wx:key="id">
+          <view class="list-item">
+            <view class="list-row">
+              <view class="list-title">{{item.name}}</view>
+              <text class="pill danger">已到期</text>
+            </view>
+            <view class="list-subtitle">{{item.code}} / {{item.location}}</view>
+            <view class="list-subtitle">应维保日期：{{item.nextMaintainDate}} / 周期：每{{item.maintainCycleWeeks || '-'}}周</view>
+          </view>
+        </block>
+      </view>
+      <view wx:else class="empty-state small-empty">暂无已到期设备</view>
+    </view>
+
+    <view class="reminder-block">
+      <view class="reminder-title warning-text">7天内到期</view>
+      <view wx:if="{{dueSoonMaintainList.length}}" class="stack">
+        <block wx:for="{{dueSoonMaintainList}}" wx:key="id">
+          <view class="list-item">
+            <view class="list-row">
+              <view class="list-title">{{item.name}}</view>
+              <text class="pill warning">即将到期</text>
+            </view>
+            <view class="list-subtitle">{{item.code}} / {{item.location}}</view>
+            <view class="list-subtitle">应维保日期：{{item.nextMaintainDate}} / 周期：每{{item.maintainCycleWeeks || '-'}}周</view>
+          </view>
+        </block>
+      </view>
+      <view wx:else class="empty-state small-empty">暂无即将到期设备</view>
+    </view>
+  </view>
+
+  <view class="section-card section">
+    <view class="section-title">快捷操作</view>
+    <view class="stack">
+      <button class="action-btn" bindtap="goRecord">填写维修记录</button>
+      <button class="ghost-btn" bindtap="goRoleCenter">退出登录</button>
+    </view>
+  </view>
+
+  <view class="section-card section">
+    <view class="section-title">缺陷维修任务</view>
+    <view wx:if="{{defectTasks.length}}" class="stack">
+      <block wx:for="{{defectTasks}}" wx:key="id">
+        <view class="list-item">
+          <view class="list-row">
+            <view class="list-title">{{item.equipmentName}}</view>
+            <text class="pill {{item.severity === '高' ? 'danger' : item.severity === '中' ? 'warning' : 'normal'}}">{{item.severity}}</text>
+          </view>
+          <view class="list-subtitle">{{item.defectDesc}}</view>
+          <view class="list-subtitle">状态：{{item.status}}</view>
+        </view>
+      </block>
+    </view>
+    <view wx:else class="empty-state">暂无待处理缺陷任务</view>
+  </view>
+
+  <view class="section-card section">
+    <view class="section-title">保养计划任务</view>
+    <view wx:if="{{planTasks.length}}" class="stack">
+      <block wx:for="{{planTasks}}" wx:key="id">
+        <view class="list-item">
+          <view class="list-title">{{item.title}}</view>
+          <view class="list-subtitle">{{item.planNo}} / {{item.equipmentName}} / {{item.planType}}</view>
+          <view class="list-subtitle">周期：每{{item.maintainCycleWeeks || '-'}}周 / 状态：{{item.planStatus}}</view>
+          <view class="list-subtitle">{{item.startTime}} 至 {{item.endTime}}</view>
+        </view>
+      </block>
+    </view>
+    <view wx:else class="empty-state">暂无保养计划</view>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+.logout-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-card {
+  width: 100%;
+  padding: 32rpx 28rpx;
+  text-align: center;
+}
+
+.logout-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #18314f;
+}
+
+.logout-account {
+  margin-top: 10rpx;
+  margin-bottom: 28rpx;
+  font-size: 24rpx;
+  color: #728297;
+}
+
+.logout-btn {
+  width: 100%;
+}

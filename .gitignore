@@ -1,33 +1,35 @@
-HELP.md
+# === Java / Maven ===
 target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+*.class
+*.jar
+*.war
+!src/main/resources/**/*.jar
 
-### STS ###
-.apt_generated
+# === IDE ===
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
 .classpath
 .factorypath
-.project
-.settings
 .springBeans
-.sts4-cache
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
+# === OS ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+# === Logs ===
+*.log
 
-### VS Code ###
-.vscode/
+# === Node / Frontend ===
+node_modules/
+dist/
+.env.local
+.env.*.local
+
+# === Uploads (keep directory structure) ===
+uploads/*
+!uploads/.gitkeep

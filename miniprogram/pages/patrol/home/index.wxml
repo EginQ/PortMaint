@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="hero-card patrol-hero">
+    <view class="welcome">{{user.realName}}</view>
+    <view class="role">{{user.roleName}}</view>
+  </view>
+
+  <view class="grid">
+    <view class="metric-card">
+      <view class="metric-value">{{stats.todayInspectionCount}}</view>
+      <view class="metric-label">今日巡检</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-value">{{stats.abnormalCount}}</view>
+      <view class="metric-label">异常设备</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-value">{{stats.pendingReviewCount}}</view>
+      <view class="metric-label">待审核缺陷</view>
+    </view>
+  </view>
+
+  <view class="section-card section">
+    <view class="section-title">快捷操作</view>
+    <view class="button-stack">
+      <button class="action-btn" bindtap="goInspection">填写巡检记录</button>
+      <button class="ghost-btn" bindtap="goDefect">上报设备缺陷</button>
+      <button class="ghost-btn" bindtap="goRoleCenter">退出登录</button>
+    </view>
+  </view>
+
+  <view class="section-card section">
+    <view class="section-title">设备列表</view>
+    <view class="stack">
+      <block wx:for="{{equipmentList}}" wx:key="id">
+        <view class="list-item">
+          <view class="list-row">
+            <view class="list-title">{{item.name}}</view>
+            <text class="pill {{item.status === '故障' ? 'danger' : item.status === '待巡检' ? 'warning' : 'normal'}}">{{item.status}}</text>
+          </view>
+          <view class="list-subtitle">{{item.code}} / {{item.typeName}} / {{item.location}}</view>
+          <view class="list-subtitle">下次保养：{{item.nextMaintainDate}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section-card section">
+    <view class="section-title">最近缺陷</view>
+    <view wx:if="{{recentDefects.length}}" class="stack">
+      <block wx:for="{{recentDefects}}" wx:key="id">
+        <view class="list-item">
+          <view class="list-row">
+            <view class="list-title">{{item.equipmentName}}</view>
+            <text class="pill {{item.severity === '高' ? 'danger' : item.severity === '中' ? 'warning' : 'normal'}}">{{item.severity}}</text>
+          </view>
+          <view class="list-subtitle">{{item.defectDesc}}</view>
+          <view class="list-subtitle">状态：{{item.status}} / 上报时间：{{item.reportTime}}</view>
+        </view>
+      </block>
+    </view>
+    <view wx:else class="empty-state">暂无缺陷上报记录</view>
+  </view>
+</view>
